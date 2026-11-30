@@ -21,6 +21,16 @@ public class DLL {
             this.prev=prev;
         }
     }
+    public Node find(int value){
+        Node node = head;
+        while (node!=null){
+            if (node.val == value){
+                return node;
+            }
+            node=node.next;
+        }
+        return null;
+    }
 
     public void insertFirst(int val) {
         Node node =new Node(val);
@@ -31,6 +41,8 @@ public class DLL {
         }
         head=node;
     }
+
+
     public void insertLast(int val){
         Node node = new Node(val);
         Node last = head;
@@ -41,9 +53,32 @@ public class DLL {
             head=node;
             return;
         }
-        while (last != null){
+        while (last.next != null){
             last=last.next;
         }
+
+        last.next =node;
+        node.prev= last;
+        node.next=null;
+
+    }
+
+    //INSERT AFTER NODE
+    public void insertNode(int value , int after){
+        Node node  = find(after);
+        Node n =new Node(value);
+        if (node==null){
+            System.out.println("Doesnt exist");
+            return ;
+        }
+        n.next=node.next;
+        node.next=n;
+        n.prev=node;
+        if (n.next != null) {
+            n.next.prev = n;
+        }
+
+
 
     }
 
@@ -79,6 +114,11 @@ public class DLL {
         list.insertFirst(2);
         list.insertFirst(3);
 
+        //list.display();
+
+        list.insertLast(4);
+
+        list.insertNode(8,2);
         list.display();
     }
 
