@@ -22,7 +22,13 @@ public class CLL {
         tail.next =node ;
         node.next=head;
         tail = node;
+    }
 
+    public void insertRec(int val , int index){
+        Node node = new Node(val);
+        if (index==0){
+
+        }
     }
 
     public void display(){
